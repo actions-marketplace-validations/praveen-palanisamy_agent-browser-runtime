@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+- (add changes here)
+
+## v0.2.1 — 2026-12-16
+
+- **CI (release)**: `release.yml` pushes the version bump with a GitHub App
+  token (`RELEASE_APP_ID` / `RELEASE_APP_KEY`) that is on the `main` ruleset
+  bypass list, so the push is accepted and starts `ci` → `release-on-green`.
+  The workflow's own `GITHUB_TOKEN` is now read-only. Setup in
+  `CONTRIBUTING.md#releases`.
+
+## v0.2.0 — 2026-12-16
+
+- **Fix (CI, demo strategy)**: example.com no longer serves an `<h1>`, so the
+  demo strategy's `post` timed out and the browser and Action jobs failed on
+  every run since October. The demo now verifies the page title.
+- **Inspect**: `inspectPage()`, `POST /v1/inspect`, `AgentRunnerClient.inspect`
+  and CLI `inspect <url>` load one public URL with no session and return HTTP
+  status, final URL, title, a text snippet, selector match counts, received
+  bytes (CDP) and an optional screenshot. Off by default on the service
+  (`AGENT_RUNNER_INSPECT`), host allowlist `AGENT_RUNNER_INSPECT_ALLOW`, one
+  inspection at a time. `serve` runs without strategies in inspect-only mode.
+- **Local browser options**: `LocalBrowserSessionProvider` accepts `stealth`,
+  `channel`, `executablePath` and `args`; service env `AGENT_RUNNER_STEALTH`,
+  `AGENT_RUNNER_HEADLESS`, `AGENT_RUNNER_BROWSER_CHANNEL`,
+  `AGENT_RUNNER_CHROMIUM_PATH`, `AGENT_RUNNER_BROWSER_ARGS`. Stealth drops
+  Playwright's `--enable-automation`, which some sites challenge on its own.
 - **Session scope**: strategies can declare allowed cookie domains and exact
   local-storage origins; ABR sanitizes state on import, capture, and refresh.
 - **Execution policy**: strategies independently allow interactive capture and
